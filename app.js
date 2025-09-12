@@ -85,9 +85,9 @@ async function search(query) {
 
         const results = [];
         for (const result of vectorQuerySnapshot.docs) {
-            results.push({ name: result.data().metadata.name, description: result.data().metadata.description, expertise_level: result.data().metadata.expertise_level, photo_url : result.data().metadata.photo_url, pose_type : result.data().metadata.pose_type });
+            results.push({ name: result.data().metadata.title, description: result.data().metadata.desc, level: result.data().metadata.level, equipment : result.data().metadata.equipment, type : result.data().metadata.type });
         };
-        console.info(results);
+        
         return results;
 
     } catch (error) {
